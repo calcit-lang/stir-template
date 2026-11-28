@@ -103,9 +103,7 @@
                 <*> :head ({})
                   let
                       t $ .unwrap-or (:title resources) |
-                    if (string? t)
-                      title $ {} $ :innerHTML t
-                      title t
+                    title $ {} $ :innerHTML t
                   .fold (:icon resources)
                     fn () $ []
                     fn (icon)
@@ -165,7 +163,7 @@
                     fn (content)
                       [] $ div $ {} (:innerHTML content)
           :examples $ []
-          :schema $ quote $ Fn Resources (-> String) (:generics Resources) (:features :io)
+          :schema $ quote $ Fn Resources (-> String) (:generics Resources) (:features :io) (:open :decode)
           :tests $ [] $ %{} 'TestEntry (:name |renders-page-resources)
             :code $ quote $ let
                 page $ make-page $ {} (:content |CONTENT)
@@ -222,11 +220,10 @@
         '<*> $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro <*> (tag-name attrs & children)
             quasiquote $ &let
-              attrs-value $ ~ attrs
-              assert "|a map for attrs" $ or (nil? attrs-value) (map? attrs-value)
+              attrs-value $ stir-template.core/normalize-html-attrs $ ~ attrs
               {}
                 :name $ ~ tag-name
-                :attrs $ either attrs-value $ {}
+                :attrs attrs-value
                 :children $ [] $ ~@ children
           :examples $ []
           :schema $ quote $ Macro (Expr Dynamic) (Expr Dynamic)
@@ -278,6 +275,7 @@
             -> $ List String
             :generics T
             :features :io
+            :open :decode
         'doctype-html $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn doctype-html (& args)
             &str:concat "|<!DOCTYPE html>" $ -> args (.map element->string) (join-string |)
@@ -323,7 +321,7 @@
               (tag? x) (to-string x)
               true $ str x
           :examples $ []
-          :schema $ quote $ Fn T (-> String) (:generics T)
+          :schema $ quote $ Fn T (-> String) (:generics T) (:open :reflect)
         'entry->string $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn entry->string (entry)
             let
@@ -340,12 +338,17 @@
                   (string? v) (escape-html v)
                   true $ str v
           :examples $ []
-          :schema $ quote $ Fn (MapEntry Tag V) (-> String) (:generics V) (:features :io)
+          :schema $ quote $ Fn (MapEntry Tag V) (-> String) (:generics V) (:features :io) (:open :reflect)
         'escape-html $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn escape-html (text)
-            if (nil? text) | $ if (string? text)
-              -> text (&str:replace |& |&amp;) (&str:replace "|\"" |&quot;) (&str:replace |< |&lt;) (&str:replace |> |&gt;) (&str:replace |\n |&#13;&#10;)
-              raise "|HTML escaping expected a String or nil"
+            match (edn:from-dynamic text)
+              (:ok edn)
+                match edn
+                  (:nil) |
+                  (:string content)
+                    -> content (&str:replace |& |&amp;) (&str:replace "|\"" |&quot;) (&str:replace |< |&lt;) (&str:replace |> |&gt;) (&str:replace |\n |&#13;&#10;)
+                  _ $ raise "|HTML escaping expected a String or nil"
+              _ $ raise "|HTML escaping expected a String or nil"
           :examples $ []
           :schema $ quote $ Fn T (-> String) (:generics T)
         'escape-inline-text $ %{} 'CodeEntry (:doc |)
@@ -353,6 +356,17 @@
             -> text (&str:replace |& |&amp;) (&str:replace |> |&gt;) (&str:replace |< |&lt;)
           :examples $ []
           :schema $ quote $ Fn String (-> String)
+        'normalize-html-attrs $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn normalize-html-attrs (attrs)
+            if (nil? attrs) ({})
+              if (map? attrs)
+                decode-map-as attrs $ Map Dynamic Dynamic
+                raise "|a map for attrs"
+          :examples $ []
+          :schema $ quote $ Fn T
+            -> $ Map Dynamic Dynamic
+            :generics T
+            :open :decode
         'prop->attr $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn prop->attr (x)
             when (includes? x |?) (println "|[Respo] warning: property contains `?` in" x)
@@ -397,6 +411,7 @@
           :schema $ quote $ Fn T
             -> $ Option HtmlNode
             :generics T
+            :open :decode
         'render-element $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-element (element)
             let
@@ -428,7 +443,7 @@
                     (:none) (join-string children |)
                   , |</ tag-name |>
           :examples $ []
-          :schema $ quote $ Fn HtmlElement (-> String) (:features :io)
+          :schema $ quote $ Fn HtmlElement (-> String) (:features :io) (:open :decode)
         'render-html-text $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-html-text (text)
             match text
@@ -490,7 +505,7 @@
                     , |;
               join-string |
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (-> String) (:generics V)
+          :schema $ quote $ Fn (Map Tag V) (-> String) (:generics V) (:open :reflect)
           :tests $ [] $ %{} 'TestEntry (:name |typed-style)
             :code $ quote $ do
               assert= |color:red; $ style->string $ {} (:color |red)
@@ -508,6 +523,7 @@
           :schema $ quote $ Fn T
             -> $ JsNullish String
             :generics T
+            :open :reflect
         'typed-node-to-legacy $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn typed-node-to-legacy (node)
             match node
