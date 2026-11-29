@@ -62,7 +62,7 @@ render-typed-node $ TypedHtmlElement :name :div :attrs ({}) :style ({}) :childre
 
 ## 验证与维护
 
-正式 0.49.0 的 83 个定义、完整 strict、附带测试、HTML demo 和 Caps 工具链校验通过。
+正式 0.51.0 的 83 个定义、完整 strict、附带测试和 HTML demo 通过。旧标签接口的开放参数和元素 Map 仍有 38 处 schema Dynamic；需要封闭数据形状时可使用上文的类型化节点入口。
 
 原 CI 保留规范化检查、全定义、完整 strict、附带测试和 HTML demo；不增加预算、强转或验证框架。附带测试覆盖属性、样式、脚本资源装配及正文回退顺序。
 
