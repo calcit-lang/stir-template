@@ -1,6 +1,6 @@
 # Stir Template
 
-使用者注意：候选源码版本 **0.2.11** 配对 Calcit **0.53.0**，正式发布以 Git tag 为准；已发布 **0.2.10** 配对 Calcit **0.52.0**。`make-page` 的 `:scripts` 仍接收路径字符串和脚本配置 Map，已检查的 `StirPageResources` 将这两种输入归一化为 `ScriptSource` union。原始 HTML、文本转义和 HTML 描述 Map 的调用方式沿用原版本。 旧接口的动态属性解码保留运行时检查并产生 `W_RUNTIME_TYPE_PREDICATE`，启用 `--deny-migration-warnings` 时会阻断；无效属性仍报错，但错误前缀可能变化。
+使用者注意：候选源码版本 **0.2.12** 配对 Calcit **0.57.0**，正式发布以 Git tag 为准；已发布 **0.2.11** 配对 Calcit **0.53.0**，**0.2.10** 配对 Calcit **0.52.0**。`make-page` 的 `:scripts` 仍接收路径字符串和脚本配置 Map，已检查的 `StirPageResources` 将这两种输入归一化为 `ScriptSource` union。原始 HTML、文本转义和 HTML 描述 Map 的调用方式沿用原版本。 旧接口的动态属性解码保留运行时检查并产生 `W_RUNTIME_TYPE_PREDICATE`，启用 `--deny-migration-warnings` 时会阻断；无效属性仍报错，但错误前缀可能变化。
 
 本库用于 **native HTML 字符串生成**，不是前端应用模板；没有 npm runtime、COS/CDN 产物或部署任务，不承诺 JS/WASM 支持。源码与入口以 `calcit.cirru` 为准，版本以 `deps.cirru` 为准。
 
@@ -62,7 +62,7 @@ render-typed-node $ TypedHtmlElement :name :div :attrs ({}) :style ({}) :childre
 
 ## 验证与维护
 
-正式 0.53.0 的 83 个定义、完整 strict、附带测试和 HTML demo 通过。旧标签接口的开放参数和元素 Map 仍有 38 处 schema Dynamic；需要封闭数据形状时可使用上文的类型化节点入口。
+正式 0.57.0 的 83 个定义、完整 strict、附带测试和 HTML demo 通过。旧标签接口的开放参数和元素 Map 经 0.57 分析仍有 47 处 schema Dynamic，其中 38 处标为未解决；需要封闭数据形状时可使用上文的类型化节点入口。
 
 原 CI 保留规范化检查、全定义、完整 strict、附带测试和 HTML demo；不增加预算、强转或验证框架。附带测试覆盖属性、样式、脚本资源装配及正文回退顺序。
 
