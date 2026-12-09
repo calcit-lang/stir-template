@@ -341,16 +341,20 @@
           :schema $ quote $ Fn (MapEntry Tag V) (-> String) (:generics V) (:features :io) (:open :reflect)
         'escape-html $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn escape-html (text)
-            match (edn:from-dynamic text)
-              (:ok edn)
-                match edn
-                  (:nil) |
-                  (:string content)
+            match (try-decode-map-as text Nil)
+              (:ok _) |
+              (:err _)
+                match (try-decode-map-as text String)
+                  (:ok content)
                     -> content (&str:replace |& |&amp;) (&str:replace "|\"" |&quot;) (&str:replace |< |&lt;) (&str:replace |> |&gt;) (&str:replace |\n |&#13;&#10;)
                   _ $ raise "|HTML escaping expected a String or nil"
-              _ $ raise "|HTML escaping expected a String or nil"
           :examples $ []
           :schema $ quote $ Fn T (-> String) (:generics T)
+          :tests $ [] $ %{} 'TestEntry (:name |nil-and-string-escaping)
+            :code $ quote $ do
+              assert= | $ escape-html nil
+              assert= |&lt;&amp;&gt;&quot; $ escape-html "|<&>\""
+            :tags $ #{} :unit
         'escape-inline-text $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn escape-inline-text (text)
             -> text (&str:replace |& |&amp;) (&str:replace |> |&gt;) (&str:replace |< |&lt;)
