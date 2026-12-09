@@ -350,6 +350,11 @@
                   _ $ raise "|HTML escaping expected a String or nil"
           :examples $ []
           :schema $ quote $ Fn T (-> String) (:generics T)
+          :tests $ [] $ %{} 'TestEntry (:name |nil-and-string-escaping)
+            :code $ quote $ do
+              assert= | $ escape-html nil
+              assert= |&lt;&amp;&gt;&quot; $ escape-html "|<&>\""
+            :tags $ #{} :unit
         'escape-inline-text $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn escape-inline-text (text)
             -> text (&str:replace |& |&amp;) (&str:replace |> |&gt;) (&str:replace |< |&lt;)
