@@ -313,6 +313,16 @@
                   :attrs $ {} (:innerHTML nil) (:inner-text |ignored)
                   :children $ [] |child
                 assert= nil $ text->html nil
+            %{} 'TestEntry (:name |literal-backslash-textarea-and-attribute)
+              :code $ quote $ do
+                assert=
+                  str |title= $ &str:escape |a\nb
+                  props->string $ {} $ :title |a\nb
+                assert=
+                  str "|<textarea value=" (&str:escape |a\nb) |> |a\nb |</textarea>
+                  element->string $ {} (:name :textarea)
+                    :attrs $ {} $ :value |a\nb
+              :tags $ #{} :unit
         'ensure-string $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ensure-string (x)
             cond
@@ -346,15 +356,21 @@
               (:err _)
                 match (try-decode-map-as text String)
                   (:ok content)
-                    -> content (&str:replace |& |&amp;) (&str:replace "|\"" |&quot;) (&str:replace |< |&lt;) (&str:replace |> |&gt;) (&str:replace |\n |&#13;&#10;)
+                    -> content (&str:replace |& |&amp;) (&str:replace "|\"" |&quot;) (&str:replace |< |&lt;) (&str:replace |> |&gt;)
                   _ $ raise "|HTML escaping expected a String or nil"
           :examples $ []
           :schema $ quote $ Fn T (-> String) (:generics T)
-          :tests $ [] $ %{} 'TestEntry (:name |nil-and-string-escaping)
-            :code $ quote $ do
-              assert= | $ escape-html nil
-              assert= |&lt;&amp;&gt;&quot; $ escape-html "|<&>\""
-            :tags $ #{} :unit
+          :tests $ []
+            %{} 'TestEntry (:name |nil-and-string-escaping)
+              :code $ quote $ do
+                assert= | $ escape-html nil
+                assert= |&lt;&amp;&gt;&quot; $ escape-html "|<&>\""
+              :tags $ #{} :unit
+            %{} 'TestEntry (:name |literal-backslash-and-newline)
+              :code $ quote $ do
+                assert= |a\nb $ escape-html |a\nb
+                assert= "|a\nb" $ escape-html "|a\nb"
+              :tags $ #{} :unit
         'escape-inline-text $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn escape-inline-text (text)
             -> text (&str:replace |& |&amp;) (&str:replace |> |&gt;) (&str:replace |< |&lt;)
