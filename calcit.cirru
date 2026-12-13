@@ -111,7 +111,14 @@
         'make-page $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn make-page (raw-resources)
             let
-                resources $ decode-map-as raw-resources stir-template.schema/StirPageResources
+                normalized-resources $ if (map? raw-resources)
+                  match (get raw-resources :content)
+                    (:some raw-content)
+                      if (nil? raw-content) (dissoc raw-resources :content)
+                        assoc raw-resources :content $ normalize-legacy-value raw-content
+                    (:none) raw-resources
+                  , raw-resources
+                resources $ decode-map-as normalized-resources stir-template.schema/StirPageResources
               doctype-html $ html ({})
                 <*> :head ({})
                   let
@@ -178,18 +185,26 @@
                       [] $ div $ {} (:innerHTML content)
           :examples $ []
           :schema $ quote $ Fn Resources (-> String) (:generics Resources) (:features :io) (:open :decode)
-          :tests $ [] $ %{} 'TestEntry (:name |renders-page-resources)
-            :code $ quote $ let
-                page $ make-page $ {} (:content |CONTENT)
-                  :styles $ [] |/a.css
-                  :inline-styles $ [] |.a{color:red;}
-                  :scripts $ [] |/a.js $ {} (:src |/m.js) (:type :module) (:defer? true)
-              assert= 2 $ .len $ split page |/a.css
-              assert= 2 $ .len $ split page |.a{color:red;}
-              assert= 2 $ .len $ split page |/a.js
-              assert= 2 $ .len $ split page |/m.js
-              assert= 2 $ .len $ split page |CONTENT
-            :tags $ #{} :unit
+          :tests $ []
+            %{} 'TestEntry (:name |renders-page-resources)
+              :code $ quote $ let
+                  page $ make-page $ {} (:content |CONTENT)
+                    :styles $ [] |/a.css
+                    :inline-styles $ [] |.a{color:red;}
+                    :scripts $ [] |/a.js $ {} (:src |/m.js) (:type :module) (:defer? true)
+                assert= 2 $ .len $ split page |/a.css
+                assert= 2 $ .len $ split page |.a{color:red;}
+                assert= 2 $ .len $ split page |/a.js
+                assert= 2 $ .len $ split page |/m.js
+                assert= 2 $ .len $ split page |CONTENT
+              :tags $ #{} :unit
+            %{} 'TestEntry (:name |normalizes-legacy-content-before-decode)
+              :code $ quote $ let
+                  page $ make-page $ {}
+                    :content $ {} (:name :div)
+                      :children $ [] nil |ok $ [] |a nil |b
+                assert= 2 $ .len $ split page |<div>okab</div>
+              :tags $ #{} :unit
         'meta $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn meta (attrs & children) (<*> :meta attrs & children)
           :examples $ []
@@ -234,7 +249,7 @@
             :generics Attrs
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns stir-template.alias
-          :require $ stir-template.core :refer $ <*> doctype-html TypedLegacyValue
+          :require $ stir-template.core :refer $ <*> doctype-html TypedLegacyValue normalize-legacy-value
     'stir-template.core $ %{} 'FileEntry
       :defs $ {}
         '<*> $ %{} 'CodeEntry (:doc |)
@@ -345,6 +360,15 @@
                   element->string $ {} (:name :textarea)
                     :attrs $ {} $ :value |a\nb
               :tags $ #{} :unit
+            %{} 'TestEntry (:name |normalizes-nested-children-and-attrs)
+              :code $ quote $ do
+                assert= |<div>ab</div> $ element->string $ {} (:name :div)
+                  :children $ [] $ [] |a nil |b
+                assert= |<div><span>ok</span></div> $ element->string $ {} (:name :div)
+                  :children $ [] $ {} (:name :span)
+                    :attrs $ {} (:innerHTML nil) (:inner-text |ignored)
+                    :children $ [] nil |ok
+              :tags $ #{} :unit
         'ensure-string $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ensure-string (x)
             cond
@@ -407,11 +431,12 @@
                       (:some v) (nil? v)
                       (:none) false
                     base $ if drop-inner-text? (dissoc attrs :inner-text) attrs
-                    cleaned $ foldl (map-entries base) ({})
-                      fn (acc entry)
-                        if
-                          nil? $ :value entry
-                          , acc $ assoc acc (:key entry) (:value entry)
+                    init $ {}
+                    cleaned $ foldl (map-entries base) init $ fn (acc entry)
+                      if
+                        nil? $ :value entry
+                        , acc $ assoc acc (:key entry)
+                          normalize-legacy-value $ :value entry
                   decode-map-as cleaned $ Map Tag TypedLegacyValue
                 raise "|a map for attrs"
           :examples $ []
@@ -423,8 +448,9 @@
           :code $ quote $ defn normalize-html-children (children)
             if (list? children)
               let
-                  cleaned $ filter children $ fn (c)
-                    not $ nil? c
+                  init $ []
+                  cleaned $ foldl children init $ fn (acc c)
+                    if (nil? c) acc $ conj acc $ normalize-legacy-value c
                 decode-map-as cleaned $ List TypedLegacyValue
               raise "|a list for children"
           :examples $ []
@@ -432,6 +458,31 @@
             -> $ List TypedLegacyValue
             :generics T
             :open :decode
+        'normalize-legacy-value $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn normalize-legacy-value (value)
+            cond
+                list? value
+                let
+                    init $ []
+                    cleaned $ foldl value init $ fn (acc item)
+                      if (nil? item) acc $ conj acc $ normalize-legacy-value item
+                  decode-map-as cleaned TypedLegacyValue
+              (map? value)
+                let
+                    drop-inner-text? $ match (get value :innerHTML)
+                      (:some v) (nil? v)
+                      (:none) false
+                    base $ if drop-inner-text? (dissoc value :inner-text) value
+                    init $ {}
+                    cleaned $ foldl (map-entries base) init $ fn (acc entry)
+                      if
+                        nil? $ :value entry
+                        , acc $ assoc acc (:key entry)
+                          normalize-legacy-value $ :value entry
+                  decode-map-as cleaned TypedLegacyValue
+              true $ decode-map-as value TypedLegacyValue
+          :examples $ []
+          :schema $ quote $ Fn T (-> TypedLegacyValue) (:generics T) (:open :decode)
         'prop->attr $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn prop->attr (x)
             when (includes? x |?) (println "|[Respo] warning: property contains `?` in" x)
