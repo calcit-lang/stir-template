@@ -13,74 +13,86 @@
         'a $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn a (attrs & children) (<*> :a attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'body $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn body (attrs & children) (<*> :body attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'button $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn button (attrs & children) (<*> :button attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'canvas $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn canvas (attrs & children) (<*> :canvas attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'code $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn code (attrs & children) (<*> :code attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'div $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn div (attrs & children) (<*> :div attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'h1 $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn h1 (attrs & children) (<*> :h1 attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'h2 $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn h2 (attrs & children) (<*> :h2 attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'h3 $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn h3 (attrs & children) (<*> :h3 attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'head $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn head (attrs & children) (<*> :head attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'html $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn html (attrs & children) (<*> :html attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'img $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn img (attrs & children) (<*> :img attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'input $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro input (attrs & children)
@@ -92,13 +104,21 @@
         'link $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn link (attrs & children) (<*> :link attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'make-page $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn make-page (raw-resources)
             let
-                resources $ decode-map-as raw-resources stir-template.schema/StirPageResources
+                normalized-resources $ if (map? raw-resources)
+                  match (get raw-resources :content)
+                    (:some raw-content)
+                      if (nil? raw-content) (dissoc raw-resources :content)
+                        assoc raw-resources :content $ normalize-legacy-value raw-content
+                    (:none) raw-resources
+                  , raw-resources
+                resources $ decode-map-as normalized-resources stir-template.schema/StirPageResources
               doctype-html $ html ({})
                 <*> :head ({})
                   let
@@ -150,9 +170,10 @@
                 body ({})
                   match (:content resources)
                     (:some content)
-                      if (string? content)
-                        div $ {} (:class-name |app) (:innerHTML content)
-                        , content
+                      match content
+                        (String html)
+                          div $ {} (:class-name |app) (:innerHTML html)
+                        _ content
                     (:none) ([])
                   .fold (:inline-html resources)
                     fn () $ []
@@ -164,76 +185,92 @@
                       [] $ div $ {} (:innerHTML content)
           :examples $ []
           :schema $ quote $ Fn Resources (-> String) (:generics Resources) (:features :io) (:open :decode)
-          :tests $ [] $ %{} 'TestEntry (:name |renders-page-resources)
-            :code $ quote $ let
-                page $ make-page $ {} (:content |CONTENT)
-                  :styles $ [] |/a.css
-                  :inline-styles $ [] |.a{color:red;}
-                  :scripts $ [] |/a.js $ {} (:src |/m.js) (:type :module) (:defer? true)
-              assert= 2 $ .len $ split page |/a.css
-              assert= 2 $ .len $ split page |.a{color:red;}
-              assert= 2 $ .len $ split page |/a.js
-              assert= 2 $ .len $ split page |/m.js
-              assert= 2 $ .len $ split page |CONTENT
-            :tags $ #{} :unit
+          :tests $ []
+            %{} 'TestEntry (:name |renders-page-resources)
+              :code $ quote $ let
+                  page $ make-page $ {} (:content |CONTENT)
+                    :styles $ [] |/a.css
+                    :inline-styles $ [] |.a{color:red;}
+                    :scripts $ [] |/a.js $ {} (:src |/m.js) (:type :module) (:defer? true)
+                assert= 2 $ .len $ split page |/a.css
+                assert= 2 $ .len $ split page |.a{color:red;}
+                assert= 2 $ .len $ split page |/a.js
+                assert= 2 $ .len $ split page |/m.js
+                assert= 2 $ .len $ split page |CONTENT
+              :tags $ #{} :unit
+            %{} 'TestEntry (:name |normalizes-legacy-content-before-decode)
+              :code $ quote $ let
+                  page $ make-page $ {}
+                    :content $ {} (:name :div)
+                      :children $ [] nil |ok $ [] |a nil |b
+                assert= 2 $ .len $ split page |<div>okab</div>
+              :tags $ #{} :unit
         'meta $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn meta (attrs & children) (<*> :meta attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'script $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn script (attrs & children) (<*> :script attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'span $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn span (attrs & children) (<*> :span attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'style $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn style (attrs & children) (<*> :style attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'textarea $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn textarea (attrs & children) (<*> :textarea attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
         'title $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn title (attrs & children) (<*> :title attrs & children)
           :examples $ []
-          :schema $ quote $ Fn Attrs (& Dynamic)
-            -> $ Map Tag Dynamic
+          :schema $ quote $ Fn Attrs
+            & $ JsNullish TypedLegacyValue
+            -> $ Map Tag TypedLegacyValue
             :generics Attrs
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns stir-template.alias
-          :require $ stir-template.core :refer $ <*> doctype-html
+          :require $ stir-template.core :refer $ <*> doctype-html TypedLegacyValue normalize-legacy-value
     'stir-template.core $ %{} 'FileEntry
       :defs $ {}
         '<*> $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro <*> (tag-name attrs & children)
             quasiquote $ &let
               attrs-value $ stir-template.core/normalize-html-attrs $ ~ attrs
-              {}
-                :name $ ~ tag-name
-                :attrs attrs-value
-                :children $ [] $ ~@ children
+              &let
+                children-value $ stir-template.core/normalize-html-children $ [] (~@ children)
+                {}
+                  :name $ ~ tag-name
+                  :attrs attrs-value
+                  :children children-value
           :examples $ []
           :schema $ quote $ Macro (Expr Dynamic) (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
         'HtmlElement $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defstruct HtmlElement (:name Tag)
-            :attrs $ Map Tag Dynamic
-            :style $ Map Tag Dynamic
-            :children $ List Dynamic
+            :attrs $ Map Tag TypedLegacyValue
+            :style $ Map Tag TypedLegacyValue
+            :children $ List TypedLegacyValue
           :examples $ []
           :schema $ quote StructDef
         'HtmlNode $ %{} 'CodeEntry (:doc |)
@@ -323,6 +360,15 @@
                   element->string $ {} (:name :textarea)
                     :attrs $ {} $ :value |a\nb
               :tags $ #{} :unit
+            %{} 'TestEntry (:name |normalizes-nested-children-and-attrs)
+              :code $ quote $ do
+                assert= |<div>ab</div> $ element->string $ {} (:name :div)
+                  :children $ [] $ [] |a nil |b
+                assert= |<div><span>ok</span></div> $ element->string $ {} (:name :div)
+                  :children $ [] $ {} (:name :span)
+                    :attrs $ {} (:innerHTML nil) (:inner-text |ignored)
+                    :children $ [] nil |ok
+              :tags $ #{} :unit
         'ensure-string $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ensure-string (x)
             cond
@@ -380,13 +426,63 @@
           :code $ quote $ defn normalize-html-attrs (attrs)
             if (nil? attrs) ({})
               if (map? attrs)
-                decode-map-as attrs $ Map Dynamic Dynamic
+                let
+                    drop-inner-text? $ match (get attrs :innerHTML)
+                      (:some v) (nil? v)
+                      (:none) false
+                    base $ if drop-inner-text? (dissoc attrs :inner-text) attrs
+                    init $ {}
+                    cleaned $ foldl (map-entries base) init $ fn (acc entry)
+                      if
+                        nil? $ :value entry
+                        , acc $ assoc acc (:key entry)
+                          normalize-legacy-value $ :value entry
+                  decode-map-as cleaned $ Map Tag TypedLegacyValue
                 raise "|a map for attrs"
           :examples $ []
           :schema $ quote $ Fn T
-            -> $ Map Dynamic Dynamic
+            -> $ Map Tag TypedLegacyValue
             :generics T
             :open :decode
+        'normalize-html-children $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn normalize-html-children (children)
+            if (list? children)
+              let
+                  init $ []
+                  cleaned $ foldl children init $ fn (acc c)
+                    if (nil? c) acc $ conj acc $ normalize-legacy-value c
+                decode-map-as cleaned $ List TypedLegacyValue
+              raise "|a list for children"
+          :examples $ []
+          :schema $ quote $ Fn T
+            -> $ List TypedLegacyValue
+            :generics T
+            :open :decode
+        'normalize-legacy-value $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn normalize-legacy-value (value)
+            cond
+                list? value
+                let
+                    init $ []
+                    cleaned $ foldl value init $ fn (acc item)
+                      if (nil? item) acc $ conj acc $ normalize-legacy-value item
+                  decode-map-as cleaned TypedLegacyValue
+              (map? value)
+                let
+                    drop-inner-text? $ match (get value :innerHTML)
+                      (:some v) (nil? v)
+                      (:none) false
+                    base $ if drop-inner-text? (dissoc value :inner-text) value
+                    init $ {}
+                    cleaned $ foldl (map-entries base) init $ fn (acc entry)
+                      if
+                        nil? $ :value entry
+                        , acc $ assoc acc (:key entry)
+                          normalize-legacy-value $ :value entry
+                  decode-map-as cleaned TypedLegacyValue
+              true $ decode-map-as value TypedLegacyValue
+          :examples $ []
+          :schema $ quote $ Fn T (-> TypedLegacyValue) (:generics T) (:open :decode)
         'prop->attr $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn prop->attr (x)
             when (includes? x |?) (println "|[Respo] warning: property contains `?` in" x)
@@ -413,16 +509,11 @@
                     .unwrap-or (get element :name) :unknown
                     , Tag
                   , :attrs
-                    decode-map-as
-                      .unwrap-or (get element :attrs) ({})
-                      Map Tag Dynamic
+                    normalize-html-attrs $ .unwrap-or (get element :attrs) ({})
                     , :style
-                      decode-map-as
-                        .unwrap-or (get element :style) ({})
-                        Map Tag Dynamic
-                      , :children $ decode-map-as
+                      normalize-html-attrs $ .unwrap-or (get element :style) ({})
+                      , :children $ normalize-html-children
                         .unwrap-or (get element :children) ([])
-                        List Dynamic
               true $ match (try-decode-map-as element stir-template.core/HtmlText)
                 (:ok text) (Some text)
                 (:err _)
@@ -440,18 +531,21 @@
                 attrs $ :attrs element
                 styles $ :style element
                 text-inside $ if (= name-value :textarea)
-                  Some $ escape-html $ .unwrap-or (get attrs :value) |
+                  Some $ escape-html $ match (get attrs :value)
+                    (:some v) (ensure-string v)
+                    (:none) |
                   match (get attrs :innerHTML)
                     (:some html)
-                      if (nil? html) None $ Some $ str html
+                      Some $ ensure-string html
                     (:none)
                       match (get attrs :inner-text)
                         (:some text)
-                          if (nil? text) None $ Some $ escape-inline-text (str text)
+                          Some $ escape-inline-text $ ensure-string text
                         (:none) None
-                tailored-props $ -> attrs (dissoc :innerHTML) (dissoc :inner-text)
-                  (fn (props) (if (empty? styles) props (assoc props :style styles)))
-                props-in-string $ props->string tailored-props
+                cleaned-attrs $ let
+                    base $ -> attrs (dissoc :innerHTML) (dissoc :inner-text)
+                  if (empty? styles) base $ assoc base :style styles
+                props-in-string $ props->string cleaned-attrs
                 children $ mapcat (:children element) child->strings
               str |< tag-name
                 if
@@ -628,7 +722,7 @@
             :styles $ Option $ List String
             :inline-styles $ Option $ List String
             :scripts $ Option $ List stir-template.schema/ScriptSource
-            :content $ Option Dynamic
+            :content $ Option stir-template.core/TypedLegacyValue
             :inline-html $ Option String
             :append-html $ Option String
           :examples $ []
@@ -642,6 +736,7 @@
           :schema $ quote StructDef
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns stir-template.schema
+          :require $ stir-template.core :refer $ TypedLegacyValue
     'stir-template.ui $ %{} 'FileEntry
       :defs $ {}
         'StyleValue $ %{} 'CodeEntry (:doc |)
