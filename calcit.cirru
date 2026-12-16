@@ -11,89 +11,89 @@
     'stir-template.alias $ %{} 'FileEntry
       :defs $ {}
         'a $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn a (attrs & children) (<*> :a attrs & children)
+          :code $ quote $ defmacro a (attrs & children)
+            quasiquote $ <*> :a (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'body $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn body (attrs & children) (<*> :body attrs & children)
+          :code $ quote $ defmacro body (attrs & children)
+            quasiquote $ <*> :body (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'button $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn button (attrs & children) (<*> :button attrs & children)
+          :code $ quote $ defmacro button (attrs & children)
+            quasiquote $ <*> :button (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'canvas $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn canvas (attrs & children) (<*> :canvas attrs & children)
+          :code $ quote $ defmacro canvas (attrs & children)
+            quasiquote $ <*> :canvas (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'code $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn code (attrs & children) (<*> :code attrs & children)
+          :code $ quote $ defmacro code (attrs & children)
+            quasiquote $ <*> :code (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'div $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn div (attrs & children) (<*> :div attrs & children)
+          :code $ quote $ defmacro div (attrs & children)
+            quasiquote $ <*> :div (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'h1 $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn h1 (attrs & children) (<*> :h1 attrs & children)
+          :code $ quote $ defmacro h1 (attrs & children)
+            quasiquote $ <*> :h1 (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'h2 $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn h2 (attrs & children) (<*> :h2 attrs & children)
+          :code $ quote $ defmacro h2 (attrs & children)
+            quasiquote $ <*> :h2 (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'h3 $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn h3 (attrs & children) (<*> :h3 attrs & children)
+          :code $ quote $ defmacro h3 (attrs & children)
+            quasiquote $ <*> :h3 (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'head $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn head (attrs & children) (<*> :head attrs & children)
+          :code $ quote $ defmacro head (attrs & children)
+            quasiquote $ <*> :head (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'html $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn html (attrs & children) (<*> :html attrs & children)
+          :code $ quote $ defmacro html (attrs & children)
+            quasiquote $ <*> :html (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'img $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn img (attrs & children) (<*> :img attrs & children)
+          :code $ quote $ defmacro img (attrs & children)
+            quasiquote $ <*> :img (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'input $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro input (attrs & children)
             quasiquote $ <*> :input (~ attrs) (~@ children)
@@ -102,12 +102,12 @@
             & $ Expr Dynamic
             -> $ Expr Dynamic
         'link $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn link (attrs & children) (<*> :link attrs & children)
+          :code $ quote $ defmacro link (attrs & children)
+            quasiquote $ <*> :link (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'make-page $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn make-page (raw-resources)
             let
@@ -206,47 +206,47 @@
                 assert= 2 $ .len $ split page |<div>okab</div>
               :tags $ #{} :unit
         'meta $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn meta (attrs & children) (<*> :meta attrs & children)
+          :code $ quote $ defmacro meta (attrs & children)
+            quasiquote $ <*> :meta (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'script $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn script (attrs & children) (<*> :script attrs & children)
+          :code $ quote $ defmacro script (attrs & children)
+            quasiquote $ <*> :script (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'span $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn span (attrs & children) (<*> :span attrs & children)
+          :code $ quote $ defmacro span (attrs & children)
+            quasiquote $ <*> :span (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'style $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn style (attrs & children) (<*> :style attrs & children)
+          :code $ quote $ defmacro style (attrs & children)
+            quasiquote $ <*> :style (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'textarea $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn textarea (attrs & children) (<*> :textarea attrs & children)
+          :code $ quote $ defmacro textarea (attrs & children)
+            quasiquote $ <*> :textarea (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'title $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn title (attrs & children) (<*> :title attrs & children)
+          :code $ quote $ defmacro title (attrs & children)
+            quasiquote $ <*> :title (~ attrs) (~@ children)
           :examples $ []
-          :schema $ quote $ Fn Attrs
-            & $ JsNullish TypedLegacyValue
-            -> $ Map Tag TypedLegacyValue
-            :generics Attrs
+          :schema $ quote $ Macro (Expr Dynamic)
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns stir-template.alias
           :require $ stir-template.core :refer $ <*> doctype-html TypedLegacyValue normalize-legacy-value
@@ -314,10 +314,15 @@
             :features :io
             :open :decode
         'doctype-html $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn doctype-html (& args)
-            &str:concat "|<!DOCTYPE html>" $ -> args (.map element->string) (join-string |)
+          :code $ quote $ defmacro doctype-html (& args)
+            quasiquote $ &str:concat "|<!DOCTYPE html>" $ ->
+              [] $ ~@ args
+              .map stir-template.core/element->string
+              join-string |
           :examples $ []
-          :schema $ quote $ Fn (& T) (-> String) (:generics T) (:features :io)
+          :schema $ quote $ Macro
+            & $ Expr Dynamic
+            -> $ Expr Dynamic
         'element->string $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn element->string (element)
             match (read-html-node element)
@@ -397,17 +402,14 @@
           :schema $ quote $ Fn (MapEntry Tag V) (-> String) (:generics V) (:features :io) (:open :reflect)
         'escape-html $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn escape-html (text)
-            match (nil->option text)
-              (:none) |
-              (:some raw)
-                match
-                  try-decode-map-as raw $ Option String
-                  (:ok opt)
-                    match opt
-                      (:none) |
-                      (:some content)
-                        -> content (&str:replace |& |&amp;) (&str:replace "|\"" |&quot;) (&str:replace |< |&lt;) (&str:replace |> |&gt;)
-                  _ $ raise "|HTML escaping expected a String or Option String"
+            if (legacy-absent? text) | $ match
+              try-decode-map-as text $ Option String
+              (:ok opt)
+                match opt
+                  (:none) |
+                  (:some content)
+                    -> content (&str:replace |& |&amp;) (&str:replace "|\"" |&quot;) (&str:replace |< |&lt;) (&str:replace |> |&gt;)
+              _ $ raise "|HTML escaping expected a String or Option String"
           :examples $ []
           :schema $ quote $ Fn T (-> String) (:generics T) (:open :decode)
           :tests $ []
@@ -830,13 +832,13 @@
           :examples $ []
           :schema $ quote $ Map Tag StyleValue
         'hsl $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn hsl (h s l & args)
-            if (empty? args) (str "|hsl(" h "|, " s "|%, " l "|%)")
-              &let
-                a $ .unwrap $ first args
-                str "|hsl(" h "|, " s "|%, " l "|%, " a "|)"
+          :code $ quote $ defn hsl (h s l a)
+            match a
+              (:none) (str "|hsl(" h "|, " s "|%, " l "|%)")
+              (:some alpha)
+                str "|hsl(" h "|, " s "|%, " l "|%, " alpha "|)"
           :examples $ []
-          :schema $ quote $ Fn Number Number Number (& Number) (-> String)
+          :schema $ quote $ Fn Number Number Number (Option Number) (-> String)
         'input $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def input
             .merge global $ {} (:border :none) (:outline :none)
