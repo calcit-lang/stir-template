@@ -202,7 +202,7 @@
               :code $ quote $ let
                   page $ make-page $ {}
                     :content $ {} (:name :div)
-                      :children $ [] nil |ok $ [] |a nil |b
+                      :children $ [] None |ok $ [] |a None |b
                 assert= 2 $ .len $ split page |<div>okab</div>
               :tags $ #{} :unit
         'meta $ %{} 'CodeEntry (:doc |)
@@ -329,7 +329,7 @@
             %{} 'TestEntry (:name |preserves-inline-content-precedence)
               :code $ quote $ do
                 assert= |<div>child</div> $ element->string $ {} (:name :div)
-                  :attrs $ {} (:innerHTML nil) (:inner-text |ignored)
+                  :attrs $ {} (:innerHTML None) (:inner-text |ignored)
                   :children $ [] |child
                 assert= |<div>&lt;&amp;&gt;</div> $ element->string $ {} (:name :div)
                   :attrs $ {} $ :inner-text |<&>
@@ -347,9 +347,9 @@
                 assert= |<div><b>raw</b></div> $ element->string $ {} (:name :div)
                   :attrs $ {} (:innerHTML |<b>raw</b>) (:inner-text |ignored)
                 assert= |<div>child</div> $ element->string $ {} (:name :div)
-                  :attrs $ {} (:innerHTML nil) (:inner-text |ignored)
+                  :attrs $ {} (:innerHTML None) (:inner-text |ignored)
                   :children $ [] |child
-                assert= nil $ text->html nil
+                assert= None $ text->html None
             %{} 'TestEntry (:name |literal-backslash-textarea-and-attribute)
               :code $ quote $ do
                 assert=
@@ -363,11 +363,11 @@
             %{} 'TestEntry (:name |normalizes-nested-children-and-attrs)
               :code $ quote $ do
                 assert= |<div>ab</div> $ element->string $ {} (:name :div)
-                  :children $ [] $ [] |a nil |b
+                  :children $ [] $ [] |a None |b
                 assert= |<div><span>ok</span></div> $ element->string $ {} (:name :div)
                   :children $ [] $ {} (:name :span)
-                    :attrs $ {} (:innerHTML nil) (:inner-text |ignored)
-                    :children $ [] nil |ok
+                    :attrs $ {} (:innerHTML None) (:inner-text |ignored)
+                    :children $ [] None |ok
               :tags $ #{} :unit
         'ensure-string $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn ensure-string (x)
@@ -397,19 +397,23 @@
           :schema $ quote $ Fn (MapEntry Tag V) (-> String) (:generics V) (:features :io) (:open :reflect)
         'escape-html $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn escape-html (text)
-            match (try-decode-map-as text Nil)
-              (:ok _) |
-              (:err _)
-                match (try-decode-map-as text String)
-                  (:ok content)
-                    -> content (&str:replace |& |&amp;) (&str:replace "|\"" |&quot;) (&str:replace |< |&lt;) (&str:replace |> |&gt;)
-                  _ $ raise "|HTML escaping expected a String or nil"
+            match (nil->option text)
+              (:none) |
+              (:some raw)
+                match
+                  try-decode-map-as raw $ Option String
+                  (:ok opt)
+                    match opt
+                      (:none) |
+                      (:some content)
+                        -> content (&str:replace |& |&amp;) (&str:replace "|\"" |&quot;) (&str:replace |< |&lt;) (&str:replace |> |&gt;)
+                  _ $ raise "|HTML escaping expected a String or Option String"
           :examples $ []
-          :schema $ quote $ Fn T (-> String) (:generics T)
+          :schema $ quote $ Fn T (-> String) (:generics T) (:open :decode)
           :tests $ []
             %{} 'TestEntry (:name |nil-and-string-escaping)
               :code $ quote $ do
-                assert= | $ escape-html nil
+                assert= | $ escape-html None
                 assert= |&lt;&amp;&gt;&quot; $ escape-html "|<&>\""
               :tags $ #{} :unit
             %{} 'TestEntry (:name |literal-backslash-and-newline)
@@ -422,21 +426,28 @@
             -> text (&str:replace |& |&amp;) (&str:replace |> |&gt;) (&str:replace |< |&lt;)
           :examples $ []
           :schema $ quote $ Fn String (-> String)
+        'legacy-absent? $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn legacy-absent? (x)
+            if (nil? x) true $ match
+              try-decode-map-as x $ Option Unit
+              (:ok opt) (.none? opt)
+              (:err _) false
+          :examples $ []
+          :schema $ quote $ Fn T (-> Bool) (:generics T) (:open :decode)
         'normalize-html-attrs $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn normalize-html-attrs (attrs)
-            if (nil? attrs) ({})
+            if (legacy-absent? attrs) ({})
               if (map? attrs)
                 let
                     drop-inner-text? $ match (get attrs :innerHTML)
-                      (:some v) (nil? v)
+                      (:some v) (legacy-absent? v)
                       (:none) false
                     base $ if drop-inner-text? (dissoc attrs :inner-text) attrs
                     init $ {}
                     cleaned $ foldl (map-entries base) init $ fn (acc entry)
-                      if
-                        nil? $ :value entry
-                        , acc $ assoc acc (:key entry)
-                          normalize-legacy-value $ :value entry
+                      let
+                          v $ :value entry
+                        if (legacy-absent? v) acc $ assoc acc (:key entry) (normalize-legacy-value v)
                   decode-map-as cleaned $ Map Tag TypedLegacyValue
                 raise "|a map for attrs"
           :examples $ []
@@ -450,7 +461,7 @@
               let
                   init $ []
                   cleaned $ foldl children init $ fn (acc c)
-                    if (nil? c) acc $ conj acc $ normalize-legacy-value c
+                    if (legacy-absent? c) acc $ conj acc $ normalize-legacy-value c
                 decode-map-as cleaned $ List TypedLegacyValue
               raise "|a list for children"
           :examples $ []
@@ -465,20 +476,19 @@
                 let
                     init $ []
                     cleaned $ foldl value init $ fn (acc item)
-                      if (nil? item) acc $ conj acc $ normalize-legacy-value item
+                      if (legacy-absent? item) acc $ conj acc $ normalize-legacy-value item
                   decode-map-as cleaned TypedLegacyValue
               (map? value)
                 let
                     drop-inner-text? $ match (get value :innerHTML)
-                      (:some v) (nil? v)
+                      (:some v) (legacy-absent? v)
                       (:none) false
                     base $ if drop-inner-text? (dissoc value :inner-text) value
                     init $ {}
                     cleaned $ foldl (map-entries base) init $ fn (acc entry)
-                      if
-                        nil? $ :value entry
-                        , acc $ assoc acc (:key entry)
-                          normalize-legacy-value $ :value entry
+                      let
+                          v $ :value entry
+                        if (legacy-absent? v) acc $ assoc acc (:key entry) (normalize-legacy-value v)
                   decode-map-as cleaned TypedLegacyValue
               true $ decode-map-as value TypedLegacyValue
           :examples $ []
@@ -630,12 +640,10 @@
                 assert= true $ .includes? css |overflow:auto;
         'text->html $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn text->html (x)
-            if (non-nil? x)
-              escape-inline-text $ str x
-              , nil
+            if (legacy-absent? x) None $ Some $ escape-inline-text (str x)
           :examples $ []
           :schema $ quote $ Fn T
-            -> $ JsNullish String
+            -> $ Option String
             :generics T
             :open :reflect
         'typed-node-to-legacy $ %{} 'CodeEntry (:doc |)
@@ -696,7 +704,10 @@
             echo $ make-page $ {} (:content |CONTENT)
             echo $ make-page $ {}
               :content $ div $ {} (:class "|DEMO DE") (:inner-text |demo)
-            echo $ doctype-html $ span nil (span nil) (span nil) 1 nil |demo "|with space<>"
+            echo $ doctype-html $ span ({})
+              span $ {}
+              span $ {}
+              , 1 |demo "|with space<>"
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
