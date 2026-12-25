@@ -3,112 +3,96 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |stir-template
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'stir-template.main/main!) (:mode :native) (:reload-fn 'stir-template.main/reload!) (:target :native)
-      :feature-policy $ {}
+    {} (:init-fn 'stir-template.main/main!) (:reload-fn 'stir-template.main/reload!) (:target :native)
       :modules $ []
-      :type-slots $ {}
   :files $ {}
     'stir-template.alias $ %{} 'FileEntry
       :defs $ {}
-        'a $ %{} 'CodeEntry (:doc |)
+        'a $ %{} 'CodeEntry
           :code $ quote $ defmacro a (attrs & children)
             quasiquote $ <*> :a (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'body $ %{} 'CodeEntry (:doc |)
+        'body $ %{} 'CodeEntry
           :code $ quote $ defmacro body (attrs & children)
             quasiquote $ <*> :body (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'button $ %{} 'CodeEntry (:doc |)
+        'button $ %{} 'CodeEntry
           :code $ quote $ defmacro button (attrs & children)
             quasiquote $ <*> :button (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'canvas $ %{} 'CodeEntry (:doc |)
+        'canvas $ %{} 'CodeEntry
           :code $ quote $ defmacro canvas (attrs & children)
             quasiquote $ <*> :canvas (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'code $ %{} 'CodeEntry (:doc |)
+        'code $ %{} 'CodeEntry
           :code $ quote $ defmacro code (attrs & children)
             quasiquote $ <*> :code (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'div $ %{} 'CodeEntry (:doc |)
+        'div $ %{} 'CodeEntry
           :code $ quote $ defmacro div (attrs & children)
             quasiquote $ <*> :div (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'h1 $ %{} 'CodeEntry (:doc |)
+        'h1 $ %{} 'CodeEntry
           :code $ quote $ defmacro h1 (attrs & children)
             quasiquote $ <*> :h1 (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'h2 $ %{} 'CodeEntry (:doc |)
+        'h2 $ %{} 'CodeEntry
           :code $ quote $ defmacro h2 (attrs & children)
             quasiquote $ <*> :h2 (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'h3 $ %{} 'CodeEntry (:doc |)
+        'h3 $ %{} 'CodeEntry
           :code $ quote $ defmacro h3 (attrs & children)
             quasiquote $ <*> :h3 (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'head $ %{} 'CodeEntry (:doc |)
+        'head $ %{} 'CodeEntry
           :code $ quote $ defmacro head (attrs & children)
             quasiquote $ <*> :head (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'html $ %{} 'CodeEntry (:doc |)
+        'html $ %{} 'CodeEntry
           :code $ quote $ defmacro html (attrs & children)
             quasiquote $ <*> :html (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'img $ %{} 'CodeEntry (:doc |)
+        'img $ %{} 'CodeEntry
           :code $ quote $ defmacro img (attrs & children)
             quasiquote $ <*> :img (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'input $ %{} 'CodeEntry (:doc |)
+        'input $ %{} 'CodeEntry
           :code $ quote $ defmacro input (attrs & children)
             quasiquote $ <*> :input (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'link $ %{} 'CodeEntry (:doc |)
+        'link $ %{} 'CodeEntry
           :code $ quote $ defmacro link (attrs & children)
             quasiquote $ <*> :link (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'make-page $ %{} 'CodeEntry (:doc |)
+        'make-page $ %{} 'CodeEntry
           :code $ quote $ defn make-page (raw-resources)
             let
                 normalized-resources $ if (map? raw-resources)
@@ -183,7 +167,6 @@
                     fn () $ []
                     fn (content)
                       [] $ div $ {} (:innerHTML content)
-          :examples $ []
           :schema $ quote $ Fn Resources (-> String) (:generics Resources) (:features :io) (:open :decode)
           :tests $ []
             %{} 'TestEntry (:name |renders-page-resources)
@@ -205,54 +188,48 @@
                       :children $ [] None |ok $ [] |a None |b
                 assert= 2 $ .len $ split page |<div>okab</div>
               :tags $ #{} :unit
-        'meta $ %{} 'CodeEntry (:doc |)
+        'meta $ %{} 'CodeEntry
           :code $ quote $ defmacro meta (attrs & children)
             quasiquote $ <*> :meta (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'script $ %{} 'CodeEntry (:doc |)
+        'script $ %{} 'CodeEntry
           :code $ quote $ defmacro script (attrs & children)
             quasiquote $ <*> :script (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'span $ %{} 'CodeEntry (:doc |)
+        'span $ %{} 'CodeEntry
           :code $ quote $ defmacro span (attrs & children)
             quasiquote $ <*> :span (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'style $ %{} 'CodeEntry (:doc |)
+        'style $ %{} 'CodeEntry
           :code $ quote $ defmacro style (attrs & children)
             quasiquote $ <*> :style (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'textarea $ %{} 'CodeEntry (:doc |)
+        'textarea $ %{} 'CodeEntry
           :code $ quote $ defmacro textarea (attrs & children)
             quasiquote $ <*> :textarea (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'title $ %{} 'CodeEntry (:doc |)
+        'title $ %{} 'CodeEntry
           :code $ quote $ defmacro title (attrs & children)
             quasiquote $ <*> :title (~ attrs) (~@ children)
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns stir-template.alias
-          :require $ stir-template.core :refer $ <*> doctype-html TypedLegacyValue normalize-legacy-value
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns stir-template.alias $ :require
+          stir-template.core :refer $ <*> doctype-html TypedLegacyValue normalize-legacy-value
     'stir-template.core $ %{} 'FileEntry
       :defs $ {}
-        '<*> $ %{} 'CodeEntry (:doc |)
+        '<*> $ %{} 'CodeEntry
           :code $ quote $ defmacro <*> (tag-name attrs & children)
             quasiquote $ &let
               attrs-value $ stir-template.core/normalize-html-attrs $ ~ attrs
@@ -262,73 +239,62 @@
                   :name $ ~ tag-name
                   :attrs attrs-value
                   :children children-value
-          :examples $ []
           :schema $ quote $ Macro (Expr Dynamic) (Expr Dynamic)
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'HtmlElement $ %{} 'CodeEntry (:doc |)
+        'HtmlElement $ %{} 'CodeEntry
           :code $ quote $ defstruct HtmlElement (:name Tag)
             :attrs $ Map Tag TypedLegacyValue
             :style $ Map Tag TypedLegacyValue
             :children $ List TypedLegacyValue
-          :examples $ []
           :schema $ quote StructDef
-        'HtmlNode $ %{} 'CodeEntry (:doc |)
+        'HtmlNode $ %{} 'CodeEntry
           :code $ quote $ defunion HtmlNode HtmlElement HtmlText
-          :examples $ []
           :schema $ quote UnionDef
-        'HtmlText $ %{} 'CodeEntry (:doc |)
+        'HtmlText $ %{} 'CodeEntry
           :code $ quote $ defunion HtmlText String Number Bool
-          :examples $ []
           :schema $ quote UnionDef
-        'TypedHtmlElement $ %{} 'CodeEntry (:doc |)
+        'TypedHtmlElement $ %{} 'CodeEntry
           :code $ quote $ defstruct TypedHtmlElement (:name Tag)
             :attrs $ Map Tag TypedHtmlValue
             :style $ Map Tag TypedHtmlValue
             :children $ List TypedHtmlNode
-          :examples $ []
           :schema $ quote StructDef
-        'TypedHtmlNode $ %{} 'CodeEntry (:doc |)
+        'TypedHtmlNode $ %{} 'CodeEntry
           :code $ quote $ defunion TypedHtmlNode TypedHtmlElement String Number Bool
-          :examples $ []
           :schema $ quote UnionDef
-        'TypedHtmlValue $ %{} 'CodeEntry (:doc |)
+        'TypedHtmlValue $ %{} 'CodeEntry
           :code $ quote $ defunion TypedHtmlValue String Number Bool Tag
-          :examples $ []
           :schema $ quote UnionDef
-        'TypedLegacyValue $ %{} 'CodeEntry (:doc |)
+        'TypedLegacyValue $ %{} 'CodeEntry
           :code $ quote $ defunion TypedLegacyValue String Number Bool Tag (List TypedLegacyValue) (Map Tag TypedLegacyValue)
-          :examples $ []
           :schema $ quote UnionDef
-        'child->strings $ %{} 'CodeEntry (:doc |)
+        'child->strings $ %{} 'CodeEntry
           :code $ quote $ defn child->strings (child)
             if (list? child)
               .map
                 decode-map-as child $ List Dynamic
                 , element->string
               [] $ element->string child
-          :examples $ []
           :schema $ quote $ Fn T
             -> $ List String
             :generics T
             :features :io
             :open :decode
-        'doctype-html $ %{} 'CodeEntry (:doc |)
+        'doctype-html $ %{} 'CodeEntry
           :code $ quote $ defmacro doctype-html (& args)
             quasiquote $ &str:concat "|<!DOCTYPE html>" $ ->
               [] $ ~@ args
               .map stir-template.core/element->string
               join-string |
-          :examples $ []
           :schema $ quote $ Macro
             & $ Expr Dynamic
             -> $ Expr Dynamic
-        'element->string $ %{} 'CodeEntry (:doc |)
+        'element->string $ %{} 'CodeEntry
           :code $ quote $ defn element->string (element)
             match (read-html-node element)
               (:none) |
               (:some node) (render-node node)
-          :examples $ []
           :schema $ quote $ Fn T (-> String) (:generics T) (:features :io)
           :tests $ []
             %{} 'TestEntry (:name |preserves-inline-content-precedence)
@@ -374,16 +340,15 @@
                     :attrs $ {} (:innerHTML None) (:inner-text |ignored)
                     :children $ [] None |ok
               :tags $ #{} :unit
-        'ensure-string $ %{} 'CodeEntry (:doc |)
+        'ensure-string $ %{} 'CodeEntry
           :code $ quote $ defn ensure-string (x)
             cond
                 string? x
                 , x
               (tag? x) (to-string x)
               true $ str x
-          :examples $ []
           :schema $ quote $ Fn T (-> String) (:generics T) (:open :reflect)
-        'entry->string $ %{} 'CodeEntry (:doc |)
+        'entry->string $ %{} 'CodeEntry
           :code $ quote $ defn entry->string (entry)
             let
                 k $ :key entry
@@ -398,9 +363,8 @@
                   (tag? v) (to-string v)
                   (string? v) (escape-html v)
                   true $ str v
-          :examples $ []
           :schema $ quote $ Fn (MapEntry Tag V) (-> String) (:generics V) (:features :io) (:open :reflect)
-        'escape-html $ %{} 'CodeEntry (:doc |)
+        'escape-html $ %{} 'CodeEntry
           :code $ quote $ defn escape-html (text)
             if (legacy-absent? text) | $ match
               try-decode-map-as text $ Option String
@@ -410,7 +374,6 @@
                   (:some content)
                     -> content (&str:replace |& |&amp;) (&str:replace "|\"" |&quot;) (&str:replace |< |&lt;) (&str:replace |> |&gt;)
               _ $ raise "|HTML escaping expected a String or Option String"
-          :examples $ []
           :schema $ quote $ Fn T (-> String) (:generics T) (:open :decode)
           :tests $ []
             %{} 'TestEntry (:name |nil-and-string-escaping)
@@ -423,20 +386,18 @@
                 assert= |a\nb $ escape-html |a\nb
                 assert= "|a\nb" $ escape-html "|a\nb"
               :tags $ #{} :unit
-        'escape-inline-text $ %{} 'CodeEntry (:doc |)
+        'escape-inline-text $ %{} 'CodeEntry
           :code $ quote $ defn escape-inline-text (text)
             -> text (&str:replace |& |&amp;) (&str:replace |> |&gt;) (&str:replace |< |&lt;)
-          :examples $ []
           :schema $ quote $ Fn String (-> String)
-        'legacy-absent? $ %{} 'CodeEntry (:doc |)
+        'legacy-absent? $ %{} 'CodeEntry
           :code $ quote $ defn legacy-absent? (x)
             if (nil? x) true $ match
               try-decode-map-as x $ Option Unit
               (:ok opt) (.none? opt)
               (:err _) false
-          :examples $ []
           :schema $ quote $ Fn T (-> Bool) (:generics T) (:open :decode)
-        'normalize-html-attrs $ %{} 'CodeEntry (:doc |)
+        'normalize-html-attrs $ %{} 'CodeEntry
           :code $ quote $ defn normalize-html-attrs (attrs)
             if (legacy-absent? attrs) ({})
               if (map? attrs)
@@ -452,12 +413,11 @@
                         if (legacy-absent? v) acc $ assoc acc (:key entry) (normalize-legacy-value v)
                   decode-map-as cleaned $ Map Tag TypedLegacyValue
                 raise "|a map for attrs"
-          :examples $ []
           :schema $ quote $ Fn T
             -> $ Map Tag TypedLegacyValue
             :generics T
             :open :decode
-        'normalize-html-children $ %{} 'CodeEntry (:doc |)
+        'normalize-html-children $ %{} 'CodeEntry
           :code $ quote $ defn normalize-html-children (children)
             if (list? children)
               let
@@ -466,12 +426,11 @@
                     if (legacy-absent? c) acc $ conj acc $ normalize-legacy-value c
                 decode-map-as cleaned $ List TypedLegacyValue
               raise "|a list for children"
-          :examples $ []
           :schema $ quote $ Fn T
             -> $ List TypedLegacyValue
             :generics T
             :open :decode
-        'normalize-legacy-value $ %{} 'CodeEntry (:doc |)
+        'normalize-legacy-value $ %{} 'CodeEntry
           :code $ quote $ defn normalize-legacy-value (value)
             cond
                 list? value
@@ -493,24 +452,21 @@
                         if (legacy-absent? v) acc $ assoc acc (:key entry) (normalize-legacy-value v)
                   decode-map-as cleaned TypedLegacyValue
               true $ decode-map-as value TypedLegacyValue
-          :examples $ []
           :schema $ quote $ Fn T (-> TypedLegacyValue) (:generics T) (:open :decode)
-        'prop->attr $ %{} 'CodeEntry (:doc |)
+        'prop->attr $ %{} 'CodeEntry
           :code $ quote $ defn prop->attr (x)
             when (includes? x |?) (println "|[Respo] warning: property contains `?` in" x)
             case x (|class-name |class) (|tab-index |tabindex) (|read-only |readonly) (x x)
-          :examples $ []
           :schema $ quote $ Fn String (-> String) (:features :io)
-        'props->string $ %{} 'CodeEntry (:doc |)
+        'props->string $ %{} 'CodeEntry
           :code $ quote $ defn props->string (props)
             -> (map-entries props) (.map entry->string) (join-string "| ")
-          :examples $ []
           :schema $ quote $ Fn (Map Tag V) (-> String) (:generics V) (:features :io)
           :tests $ [] $ %{} 'TestEntry (:name |typed-attributes)
             :code $ quote $ do
               assert= "|title=\"&lt;&amp;&gt;\"" $ props->string $ {} (:title |<&>)
               assert= "|disabled=\"true\"" $ props->string $ {} (:disabled true)
-        'read-html-node $ %{} 'CodeEntry (:doc |)
+        'read-html-node $ %{} 'CodeEntry
           :code $ quote $ defn read-html-node (element)
             cond
                 nil? element
@@ -530,12 +486,11 @@
                 (:ok text) (Some text)
                 (:err _)
                   raise $ str "|Unknown element: " $ to-lispy-string element
-          :examples $ []
           :schema $ quote $ Fn T
             -> $ Option HtmlNode
             :generics T
             :open :decode
-        'render-element $ %{} 'CodeEntry (:doc |)
+        'render-element $ %{} 'CodeEntry
           :code $ quote $ defn render-element (element)
             let
                 name-value $ :name element
@@ -568,29 +523,25 @@
                     (:some text) text
                     (:none) (join-string children |)
                   , |</ tag-name |>
-          :examples $ []
           :schema $ quote $ Fn HtmlElement (-> String) (:features :io) (:open :decode)
-        'render-html-text $ %{} 'CodeEntry (:doc |)
+        'render-html-text $ %{} 'CodeEntry
           :code $ quote $ defn render-html-text (text)
             match text
               (String value) (escape-html value)
               (Number value) (&str value)
               (Bool value) (&str value)
-          :examples $ []
           :schema $ quote $ Fn HtmlText (-> String)
-        'render-node $ %{} 'CodeEntry (:doc |)
+        'render-node $ %{} 'CodeEntry
           :code $ quote $ defn render-node (node)
             match node
               (HtmlElement element) (render-element element)
               (String text) (render-html-text text)
               (Number number) (render-html-text number)
               (Bool flag) (render-html-text flag)
-          :examples $ []
           :schema $ quote $ Fn HtmlNode (-> String) (:features :io)
-        'render-typed-node $ %{} 'CodeEntry (:doc |)
+        'render-typed-node $ %{} 'CodeEntry
           :code $ quote $ defn render-typed-node (node)
             element->string $ typed-node-to-legacy node
-          :examples $ []
           :schema $ quote $ Fn TypedHtmlNode (-> String) (:features :io)
           :tests $ []
             %{} 'TestEntry (:name |typed-nested-render)
@@ -619,7 +570,7 @@
                   render-typed-node $ TypedHtmlElement :name :div :attrs
                     {} $ :hidden false
                     , :style ({}) :children $ [] |content
-        'style->string $ %{} 'CodeEntry (:doc |)
+        'style->string $ %{} 'CodeEntry
           :code $ quote $ defn style->string (styles)
             -> (map-entries styles)
               .map $ fn (entry)
@@ -630,7 +581,6 @@
                     if (string? v) (escape-html v) (ensure-string v)
                     , |;
               join-string |
-          :examples $ []
           :schema $ quote $ Fn (Map Tag V) (-> String) (:generics V) (:open :reflect)
           :tests $ [] $ %{} 'TestEntry (:name |typed-style)
             :code $ quote $ do
@@ -640,15 +590,14 @@
                   css $ style->string stir-template.ui/expand
                 assert= true $ .includes? css |flex:1;
                 assert= true $ .includes? css |overflow:auto;
-        'text->html $ %{} 'CodeEntry (:doc |)
+        'text->html $ %{} 'CodeEntry
           :code $ quote $ defn text->html (x)
             if (legacy-absent? x) None $ Some $ escape-inline-text (str x)
-          :examples $ []
           :schema $ quote $ Fn T
             -> $ Option String
             :generics T
             :open :reflect
-        'typed-node-to-legacy $ %{} 'CodeEntry (:doc |)
+        'typed-node-to-legacy $ %{} 'CodeEntry
           :code $ quote $ defn typed-node-to-legacy (node)
             match node
               (TypedHtmlElement element)
@@ -660,7 +609,6 @@
               (String text) text
               (Number number) number
               (Bool flag) flag
-          :examples $ []
           :schema $ quote $ Fn TypedHtmlNode (-> TypedLegacyValue)
           :tests $ [] $ %{} 'TestEntry (:name |closed-recursive-output)
             :code $ quote $ do
@@ -675,23 +623,20 @@
                   , :style
                     {} $ :width 3
                     , :children $ [] false 2
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns stir-template.core
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns stir-template.core
     'stir-template.main $ %{} 'FileEntry
       :defs $ {}
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (render-page) (echo |Started) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-        'on-error $ %{} 'CodeEntry (:doc |)
+        'on-error $ %{} 'CodeEntry
           :code $ quote $ defn on-error (message) (; draw-error-message message) &unit
-          :examples $ []
           :schema $ quote $ Fn String (-> Unit)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (echo |Reload!) (render-page)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-        'render-page $ %{} 'CodeEntry (:doc |)
+        'render-page $ %{} 'CodeEntry
           :code $ quote $ defn render-page ()
             echo $ doctype-html
               head $ {}
@@ -711,21 +656,18 @@
               span $ {}
               , 1 |demo "|with space<>"
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns stir-template.main
-          :require
-            stir-template.core :refer $ doctype-html <*>
-            stir-template.alias :refer $ make-page body head div textarea input button span a
-            stir-template.ui :as ui
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns stir-template.main $ :require
+          stir-template.core :refer $ doctype-html <*>
+          stir-template.alias :refer $ make-page body head div textarea input button span a
+          stir-template.ui :as ui
     'stir-template.schema $ %{} 'FileEntry
       :defs $ {}
-        'ScriptSource $ %{} 'CodeEntry (:doc |)
+        'ScriptSource $ %{} 'CodeEntry
           :code $ quote $ defunion ScriptSource String stir-template.schema/StirScriptResource
-          :examples $ []
           :schema $ quote UnionDef
-        'StirPageResources $ %{} 'CodeEntry (:doc |)
+        'StirPageResources $ %{} 'CodeEntry
           :code $ quote $ defstruct StirPageResources
             :title $ Option String
             :icon $ Option String
@@ -738,25 +680,22 @@
             :content $ Option stir-template.core/TypedLegacyValue
             :inline-html $ Option String
             :append-html $ Option String
-          :examples $ []
           :schema $ quote StructDef
-        'StirScriptResource $ %{} 'CodeEntry (:doc |)
+        'StirScriptResource $ %{} 'CodeEntry
           :code $ quote $ defstruct StirScriptResource
             :type $ Option Tag
             :src String
             :defer? $ Option Bool
-          :examples $ []
           :schema $ quote StructDef
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns stir-template.schema
-          :require $ stir-template.core :refer $ TypedLegacyValue
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns stir-template.schema $ :require
+          stir-template.core :refer $ TypedLegacyValue
     'stir-template.ui $ %{} 'FileEntry
       :defs $ {}
-        'StyleValue $ %{} 'CodeEntry (:doc |)
+        'StyleValue $ %{} 'CodeEntry
           :code $ quote $ defunion StyleValue String Number Tag
-          :examples $ []
           :schema $ quote UnionDef
-        'button $ %{} 'CodeEntry (:doc |)
+        'button $ %{} 'CodeEntry
           :code $ quote $ def button
             {} (:min-width |80px) (:line-height |30px) (:border-radius |16px) (:font-size |14px) (:text-align |center)
               :border $ str "|1px solid " $ hsl 200 100 76
@@ -767,79 +706,64 @@
               :outline :none
               :vertical-align :top
               :background-color :white
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'center $ %{} 'CodeEntry (:doc |)
+        'center $ %{} 'CodeEntry
           :code $ quote $ def center
             {} (:display |flex) (:flex-direction |column) (:justify-content |center) (:align-items |center)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'column $ %{} 'CodeEntry (:doc |)
+        'column $ %{} 'CodeEntry
           :code $ quote $ def column
             {} (:display |flex) (:align-items |stretch) (:flex-direction |column)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'column-dispersive $ %{} 'CodeEntry (:doc |)
+        'column-dispersive $ %{} 'CodeEntry
           :code $ quote $ def column-dispersive
             {} (:display |flex) (:align-items |center) (:justify-content |space-around) (:flex-direction |column)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'column-evenly $ %{} 'CodeEntry (:doc |)
+        'column-evenly $ %{} 'CodeEntry
           :code $ quote $ def column-evenly
             {} (:display |flex) (:align-items |center) (:justify-content |space-evenly) (:flex-direction |column)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'column-parted $ %{} 'CodeEntry (:doc |)
+        'column-parted $ %{} 'CodeEntry
           :code $ quote $ def column-parted
             {} (:display :flex) (:align-items :stretch) (:justify-content :space-between) (:flex-direction :column)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'default-fonts $ %{} 'CodeEntry (:doc |)
+        'default-fonts $ %{} 'CodeEntry
           :code $ quote $ def default-fonts "|Hind,Verdana,'Hiragino Sans GB','WenQuanYi Micro Hei','Microsoft Yahei',sans-serif"
-          :examples $ []
           :schema $ quote String
-        'expand $ %{} 'CodeEntry (:doc |)
+        'expand $ %{} 'CodeEntry
           :code $ quote $ def expand
             {} (:flex 1) (:overflow :auto)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'flex $ %{} 'CodeEntry (:doc |)
+        'flex $ %{} 'CodeEntry
           :code $ quote $ def flex
             {} $ :flex 1
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'font-code $ %{} 'CodeEntry (:doc |)
+        'font-code $ %{} 'CodeEntry
           :code $ quote $ def font-code "|Source Code Pro, Menlo, Ubuntu Mono, Consolas, monospace"
-          :examples $ []
           :schema $ quote String
-        'font-fancy $ %{} 'CodeEntry (:doc |)
+        'font-fancy $ %{} 'CodeEntry
           :code $ quote $ def font-fancy "|Josefin Sans, Helvetica neue, Arial, sans-serif"
-          :examples $ []
           :schema $ quote String
-        'font-normal $ %{} 'CodeEntry (:doc |)
+        'font-normal $ %{} 'CodeEntry
           :code $ quote $ def font-normal "|Hind, Helvatica, Arial, sans-serif"
-          :examples $ []
           :schema $ quote String
-        'fullscreen $ %{} 'CodeEntry (:doc |)
+        'fullscreen $ %{} 'CodeEntry
           :code $ quote $ def fullscreen
             {} (:position |absolute) (:left |0px) (:top |0px) (:width |100%) (:height |100%) (:overflow :auto)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'global $ %{} 'CodeEntry (:doc |)
+        'global $ %{} 'CodeEntry
           :code $ quote $ def global
             {} (:line-height |2) (:font-size |14px) (:font-family default-fonts)
               :color $ hsl 0 0 20
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'hsl $ %{} 'CodeEntry (:doc |)
+        'hsl $ %{} 'CodeEntry
           :code $ quote $ defn hsl (h s l a)
             match a
               (:none) (str "|hsl(" h "|, " s "|%, " l "|%)")
               (:some alpha)
                 str "|hsl(" h "|, " s "|%, " l "|%, " alpha "|)"
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (Option Number) (-> String)
-        'input $ %{} 'CodeEntry (:doc |)
+        'input $ %{} 'CodeEntry
           :code $ quote $ def input
             .merge global $ {} (:border :none) (:outline :none)
               :border $ str "|1px solid " $ hsl 0 0 80
@@ -851,9 +775,8 @@
               :height |32px
               :font-family default-fonts
               :vertical-align :top
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'link $ %{} 'CodeEntry (:doc |)
+        'link $ %{} 'CodeEntry
           :code $ quote $ def link
             {}
               :color $ hsl 200 100 76
@@ -864,56 +787,47 @@
               :margin |4px
               :display :inline-block
               :cursor :pointer
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'row $ %{} 'CodeEntry (:doc |)
+        'row $ %{} 'CodeEntry
           :code $ quote $ def row
             {} (:display |flex) (:align-items |stretch) (:flex-direction |row)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'row-center $ %{} 'CodeEntry (:doc |)
+        'row-center $ %{} 'CodeEntry
           :code $ quote $ def row-center
             {} (:display |flex) (:align-items |center) (:justify-content |center) (:flex-direction |row)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'row-dispersive $ %{} 'CodeEntry (:doc |)
+        'row-dispersive $ %{} 'CodeEntry
           :code $ quote $ def row-dispersive
             {} (:display |flex) (:align-items |center) (:justify-content |space-around) (:flex-direction |row)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'row-evenly $ %{} 'CodeEntry (:doc |)
+        'row-evenly $ %{} 'CodeEntry
           :code $ quote $ def row-evenly
             {} (:display |flex) (:align-items |center) (:flex-direction |row) (:justify-content |space-evenly)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'row-middle $ %{} 'CodeEntry (:doc |)
+        'row-middle $ %{} 'CodeEntry
           :code $ quote $ def row-middle
             {} (:display :flex) (:align-items :center) (:justify-content :flex-start) (:flex-direction :row)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'row-parted $ %{} 'CodeEntry (:doc |)
+        'row-parted $ %{} 'CodeEntry
           :code $ quote $ def row-parted
             {} (:display |flex) (:align-items |center) (:justify-content |space-between) (:flex-direction |row)
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'select $ %{} 'CodeEntry (:doc |)
+        'select $ %{} 'CodeEntry
           :code $ quote $ def select
             {} (:height |32px) (:outline :none) (:font-size |14px) (:min-width |120px)
               :border $ str "|1px solid " $ hsl 0 0 80
               :border-radius |4px
               :font-family default-fonts
               :vertical-align :top
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'text-label $ %{} 'CodeEntry (:doc |)
+        'text-label $ %{} 'CodeEntry
           :code $ quote $ def text-label
             {} (:line-height |32px) (:font-size |14px)
               :color $ hsl 0 0 20
               :display :inline-block
               :vertical-align :top
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-        'textarea $ %{} 'CodeEntry (:doc |)
+        'textarea $ %{} 'CodeEntry
           :code $ quote $ def textarea
             {} (:outline :none) (:border :none) (:font-size |14px) (:font-family default-fonts)
               :border $ str "|1px solid " $ hsl 0 0 80
@@ -921,7 +835,6 @@
               :padding |8px
               :min-width |240px
               :vertical-align :top
-          :examples $ []
           :schema $ quote $ Map Tag StyleValue
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns stir-template.ui
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns stir-template.ui
